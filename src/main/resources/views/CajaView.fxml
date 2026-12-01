@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.brasaorder.controller.CajaController"
+            style="-fx-font-family: Arial; -fx-font-size: 11pt; -fx-background-color: #ECF0F1;">
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE"
+                 style="-fx-font-family: Arial; -fx-font-size: 11pt;">
+            <Tab text="Pollos a la Brasa" closable="false">
+                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+                    <FlowPane fx:id="flowPollos" hgap="12" vgap="12" prefWrapLength="600">
+                        <padding>
+                            <Insets top="15" right="15" bottom="15" left="15"/>
+                        </padding>
+                    </FlowPane>
+                </ScrollPane>
+            </Tab>
+            <Tab text="Parrillas" closable="false">
+                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+                    <FlowPane fx:id="flowParrillas" hgap="12" vgap="12" prefWrapLength="600">
+                        <padding>
+                            <Insets top="15" right="15" bottom="15" left="15"/>
+                        </padding>
+                    </FlowPane>
+                </ScrollPane>
+            </Tab>
+            <Tab text="Bebidas / Extras" closable="false">
+                <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+                    <FlowPane fx:id="flowBebidas" hgap="12" vgap="12" prefWrapLength="600">
+                        <padding>
+                            <Insets top="15" right="15" bottom="15" left="15"/>
+                        </padding>
+                    </FlowPane>
+                </ScrollPane>
+            </Tab>
+        </TabPane>
+    </center>
+
+    <right>
+        <VBox spacing="10" prefWidth="440" minWidth="440"
+              style="-fx-background-color: #2C3E50;">
+            <padding>
+                <Insets top="15" right="15" bottom="15" left="15"/>
+            </padding>
+
+            <Label text="COMANDA ACTUAL"
+                   style="-fx-text-fill: white; -fx-font-family: Arial; -fx-font-size: 14pt; -fx-font-weight: bold;"/>
+
+            <TableView fx:id="tblComanda" VBox.vgrow="ALWAYS" style="-fx-font-family: Arial; -fx-font-size: 11pt;">
+                <columns>
+                    <TableColumn fx:id="colProducto" text="Producto" prefWidth="170"/>
+                    <TableColumn fx:id="colCantidad" text="Cant." prefWidth="55" style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="colPrecio" text="P. Unit." prefWidth="85" style="-fx-alignment: CENTER-RIGHT;"/>
+                    <TableColumn fx:id="colSubtotal" text="Subtotal" prefWidth="95" style="-fx-alignment: CENTER-RIGHT;"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+
+            <HBox spacing="8">
+                <Button text="+" onAction="#onIncrementar" prefWidth="60" prefHeight="36"
+                        style="-fx-background-color: #27AE60; -fx-text-fill: white; -fx-font-family: Arial; -fx-font-size: 11pt; -fx-font-weight: bold;"/>
+                <Button text="-" onAction="#onDecrementar" prefWidth="60" prefHeight="36"
+                        style="-fx-background-color: #E67E22; -fx-text-fill: white; -fx-font-family: Arial; -fx-font-size: 11pt; -fx-font-weight: bold;"/>
+                <Button text="Quitar ítem" onAction="#onQuitar" prefHeight="36" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                        style="-fx-background-color: #7F8C8D; -fx-text-fill: white; -fx-font-family: Arial; -fx-font-size: 11pt; -fx-font-weight: bold;"/>
+            </HBox>
+
+            <Label text="Observaciones para cocina:"
+                   style="-fx-text-fill: white; -fx-font-family: Arial; -fx-font-size: 11pt;"/>
+            <TextArea fx:id="txtObservaciones" prefRowCount="3" wrapText="true"
+                      promptText="Ej.: sin ensalada, ají aparte, para llevar..."
+                      style="-fx-font-family: Arial; -fx-font-size: 11pt;"/>
+
+            <VBox spacing="4" style="-fx-background-color: #34495E; -fx-background-radius: 6;">
+                <padding>
+                    <Insets top="10" right="12" bottom="10" left="12"/>
+                </padding>
+                <HBox>
+                    <Label text="Subtotal:" style="-fx-text-fill: white; -fx-font-family: Arial; -fx-font-size: 11pt;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblSubtotal" text="S/ 0.00"
+                           style="-fx-text-fill: white; -fx-font-family: Arial; -fx-font-size: 11pt;"/>
+                </HBox>
+                <HBox>
+                    <Label text="IGV (18%):" style="-fx-text-fill: white; -fx-font-family: Arial; -fx-font-size: 11pt;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblIgv" text="S/ 0.00"
+                           style="-fx-text-fill: white; -fx-font-family: Arial; -fx-font-size: 11pt;"/>
+                </HBox>
+                <HBox>
+                    <Label text="TOTAL:" style="-fx-text-fill: #E67E22; -fx-font-family: Arial; -fx-font-size: 14pt; -fx-font-weight: bold;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblTotal" text="S/ 0.00"
+                           style="-fx-text-fill: #E67E22; -fx-font-family: Arial; -fx-font-size: 14pt; -fx-font-weight: bold;"/>
+                </HBox>
+            </VBox>
+
+            <Button text="ENVIAR A COCINA" onAction="#onEnviarACocina" maxWidth="Infinity" prefHeight="56"
+                    style="-fx-background-color: #27AE60; -fx-text-fill: white; -fx-font-family: Arial; -fx-font-size: 14pt; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+            <Button text="LIMPIAR COMANDA" onAction="#onLimpiar" maxWidth="Infinity" prefHeight="36"
+                    style="-fx-background-color: #E67E22; -fx-text-fill: white; -fx-font-family: Arial; -fx-font-size: 11pt; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+        </VBox>
+    </right>
+</BorderPane>
