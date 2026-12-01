@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.brasaorder.controller.DashboardController"
+            style="-fx-font-family: Arial; -fx-font-size: 11pt; -fx-background-color: #ECF0F1;">
+
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: #34495E;">
+            <padding>
+                <Insets top="10" right="15" bottom="10" left="15"/>
+            </padding>
+            <Label text="DASHBOARD ANALÍTICO"
+                   style="-fx-text-fill: white; -fx-font-family: Arial; -fx-font-size: 14pt; -fx-font-weight: bold;"/>
+            <Label text="Periodo:"
+                   style="-fx-text-fill: white; -fx-font-family: Arial; -fx-font-size: 11pt;"/>
+            <ComboBox fx:id="cmbPeriodo" prefWidth="220"
+                      style="-fx-font-family: Arial; -fx-font-size: 11pt;"/>
+            <Label fx:id="lblResumen" text=""
+                   style="-fx-text-fill: #E67E22; -fx-font-family: Arial; -fx-font-size: 11pt; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="12" right="12" bottom="12" left="12"/>
+            </padding>
+            <BarChart fx:id="chartVentas" title="Productos más vendidos (Top 10)"
+                      prefHeight="340" minHeight="280" animated="false"
+                      style="-fx-font-family: Arial; -fx-font-size: 11pt;">
+                <xAxis>
+                    <CategoryAxis fx:id="ejeX" label="Producto"/>
+                </xAxis>
+                <yAxis>
+                    <NumberAxis fx:id="ejeY" label="Unidades vendidas" minorTickVisible="false"/>
+                </yAxis>
+            </BarChart>
+            <TableView fx:id="tblRanking" VBox.vgrow="ALWAYS" style="-fx-font-family: Arial; -fx-font-size: 11pt;">
+                <columns>
+                    <TableColumn fx:id="colPosicion" text="#" prefWidth="60" style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="colProducto" text="Producto" prefWidth="360"/>
+                    <TableColumn fx:id="colCantidad" text="Unidades vendidas" prefWidth="160" style="-fx-alignment: CENTER;"/>
+                    <TableColumn fx:id="colIngresos" text="Ingresos (sin IGV)" prefWidth="160" style="-fx-alignment: CENTER-RIGHT;"/>
+                </columns>
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
